@@ -1,0 +1,11 @@
+<h2>Store {{ store_id }} Inventory</h2>
+<table border="1">
+  <tr>
+    {% for col in columns %}<th>{{ col }}</th>{% endfor %}
+  </tr>
+  {% for row in products %}
+    <tr>
+      {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+    </tr>
+  {% endfor %}
+</table>

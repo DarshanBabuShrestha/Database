@@ -1,0 +1,27 @@
+<h1>Arlington Organic Market</h1>
+<ul>
+  <li><a href="/add_almond_nuts">Add Almond Nuts (Q1)</a></li>
+  <li><a href="/store_inventory/1">Store 1: Available Products</a></li>
+  <li><a href="/update">Update Price</a></li>
+  <li><a href="/delete">Delete Almond Nuts</a></li>
+  <li><a href="/top_items">Top 3 Items by Revenue</a></li>
+  <li><a href="/items_over_50">Items Sold Over 50 Units</a></li>
+  <li><a href="/top_customer">Top Customer by Loyalty Score</a></li>
+  <li><a href="/mid_loyalty_customers">Customers with Loyalty Score 4-5</a></li>
+  <li><a href="/total_revenue">Total Revenue (All Items)</a></li>
+</ul>
+
+<h2>All Tables in Database: test</h2>
+{% for table, data in all_data.items() %}
+  <h3>{{ table }}</h3>
+  <table border="1">
+    <tr>
+      {% for col in data.columns %}<th>{{ col }}</th>{% endfor %}
+    </tr>
+    {% for row in data.rows %}
+      <tr>
+        {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+  </table>
+{% endfor %}
